@@ -14,17 +14,10 @@ public class Entreprise {
     @Id
     private String id;
 
-    @NotBlank(message = "Name is required")
     private String name;
     private String description;
     private String sector;          // secteur d'activité
     private String address;
-
-    @NotBlank(message = "Email is required")
-    @Email(message = "Email should be valid (contain @ and .)")
     private String email;
-
-    @NotBlank(message = "Phone is required")
-    @Pattern(regexp = "^[0-9]{8}$", message = "Phone must contain exactly 8 digits")
     private String phone;
 }

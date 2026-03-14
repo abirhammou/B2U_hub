@@ -5,6 +5,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import tn.esprit.spring.b2u_hub.DTO.EntrepriseDTO;
 import tn.esprit.spring.b2u_hub.entity.Entreprise;
 import tn.esprit.spring.b2u_hub.service.IEntrepriseService;
 
@@ -32,9 +33,9 @@ public class EntrepriseController {
     }
 
     @PostMapping("/add")
-    public ResponseEntity<Map<String, String>> createEnterprise(@Valid @RequestBody Entreprise enterprise) {
+    public ResponseEntity<Map<String, String>> createEnterprise(@Valid @RequestBody EntrepriseDTO enterpriseDTO) {
 
-        enterpriseService.createEnterprise(enterprise);
+        enterpriseService.createEnterprise(enterpriseDTO);
 
         Map<String, String> response = new HashMap<>();
         response.put("message", "Entreprise added successfully");
@@ -44,9 +45,9 @@ public class EntrepriseController {
 
     @PutMapping("/update/{id}")
     public ResponseEntity<Map<String, String>> updateEnterprise(@PathVariable String id,
-                                                                @Valid @RequestBody Entreprise enterprise) {
+                                                                @Valid @RequestBody EntrepriseDTO enterpriseDTO) {
 
-        enterpriseService.updateEnterprise(id, enterprise);
+        enterpriseService.updateEnterprise(id, enterpriseDTO);
 
         Map<String, String> response = new HashMap<>();
         response.put("message", "Entreprise updated successfully");

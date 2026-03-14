@@ -2,6 +2,7 @@ package tn.esprit.spring.b2u_hub.service;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import tn.esprit.spring.b2u_hub.DTO.EntrepriseDTO;
 import tn.esprit.spring.b2u_hub.entity.Entreprise;
 import tn.esprit.spring.b2u_hub.repository.EntrepriseRepository;
 
@@ -25,20 +26,32 @@ public class EntrepriseService implements IEntrepriseService{
     }
 
     @Override
-    public Entreprise createEnterprise(Entreprise enterprise) {
-        return enterpriseRepository.save(enterprise);
-    }
+    public void createEnterprise(EntrepriseDTO dto) {
 
+        Entreprise enterprise = new Entreprise();
+
+        enterprise.setName(dto.getName());
+        enterprise.setDescription(dto.getDescription());
+        enterprise.setSector(dto.getSector());
+        enterprise.setAddress(dto.getAddress());
+        enterprise.setEmail(dto.getEmail());
+        enterprise.setPhone(dto.getPhone());
+
+        enterpriseRepository.save(enterprise);
+    }
     @Override
-    public Entreprise updateEnterprise(String id, Entreprise enterprise) {
+    public Entreprise updateEnterprise(String id, EntrepriseDTO dto) {
+
         return enterpriseRepository.findById(id)
                 .map(existing -> {
-                    existing.setName(enterprise.getName());
-                    existing.setDescription(enterprise.getDescription());
-                    existing.setSector(enterprise.getSector());
-                    existing.setAddress(enterprise.getAddress());
-                    existing.setEmail(enterprise.getEmail());
-                    existing.setPhone(enterprise.getPhone());
+
+                    existing.setName(dto.getName());
+                    existing.setDescription(dto.getDescription());
+                    existing.setSector(dto.getSector());
+                    existing.setAddress(dto.getAddress());
+                    existing.setEmail(dto.getEmail());
+                    existing.setPhone(dto.getPhone());
+
                     return enterpriseRepository.save(existing);
                 })
                 .orElseThrow(() -> new RuntimeException("Enterprise not found with id: " + id));
